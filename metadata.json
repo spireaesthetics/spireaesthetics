@@ -1,0 +1,6 @@
+{
+  "name": "Spire Aesthetics",
+  "description": "Premium branded medical aesthetics clinic in the UK featuring specialist skin health, actinic keratoses treatments, pigment removal and skin tightening.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
