@@ -35,10 +35,9 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onO
           id="header-brand-logo"
         >
           <img
-            src="https://spireaesthetics.co.uk/wp-content/uploads/2019/10/spireaesthetics-logo.png"
+            src="/spireaesthetics-logo.png"
             alt="Spire Aesthetics Premier Cosmetic Clinic"
             className="h-12 sm:h-14 w-auto object-contain transition-opacity group-hover:opacity-90"
-            referrerPolicy="no-referrer"
           />
         </a>
 

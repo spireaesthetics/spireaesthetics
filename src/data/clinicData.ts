@@ -1,9 +1,9 @@
 import { ServiceDetail, Testimonial, FaqItem, CareerRole, ClinicLocation } from '../types';
 
-export const HERO_IMAGE = '/src/assets/images/spire_hero_clinic_1785231586687.jpg';
-export const SKIN_TIGHTENING_IMAGE = '/src/assets/images/spire_skin_tightening_1785231604288.jpg';
-export const AGE_SPOTS_IMAGE = '/src/assets/images/spire_age_spots_1785231619449.jpg';
-export const ACTINIC_KERATOSES_IMAGE = '/src/assets/images/spire_actinic_keratoses_1785231636189.jpg';
+export const HERO_IMAGE = '/images/spire_hero_clinic_1785231586687.jpg';
+export const SKIN_TIGHTENING_IMAGE = '/images/spire_skin_tightening_1785231604288.jpg';
+export const AGE_SPOTS_IMAGE = '/images/spire_age_spots_1785231619449.jpg';
+export const ACTINIC_KERATOSES_IMAGE = '/images/spire_actinic_keratoses_1785231636189.jpg';
 
 export const CLINIC_LOCATIONS: ClinicLocation[] = [
   {

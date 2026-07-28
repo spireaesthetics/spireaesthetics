@@ -33,10 +33,9 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onOpenBooking })
           <div className="lg:col-span-4 space-y-4">
             <a href="https://spireaesthetics.co.uk/" className="inline-block hover:opacity-90 transition">
               <img
-                src="https://spireaesthetics.co.uk/wp-content/uploads/2019/10/spireaesthetics-logo.png"
+                src="/spireaesthetics-logo.png"
                 alt="Spire Aesthetics Premier Cosmetic Clinic"
                 className="h-12 sm:h-14 w-auto object-contain bg-white/95 p-1.5 rounded-md shadow-sm"
-                referrerPolicy="no-referrer"
               />
             </a>
 
