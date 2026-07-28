@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavView } from '../types';
 import { ShieldCheck, Sparkles, ArrowUp, Calendar, ArrowRight } from 'lucide-react';
+import logoImg from '../assets/spireaesthetics-logo.png';
 
 interface FooterProps {
   currentView: NavView;
@@ -33,7 +34,7 @@ export const Footer: React.FC<FooterProps> = ({ setCurrentView, onOpenBooking })
           <div className="lg:col-span-4 space-y-4">
             <a href="https://spireaesthetics.co.uk/" className="inline-block hover:opacity-90 transition">
               <img
-                src="/spireaesthetics-logo.png"
+                src={logoImg}
                 alt="Spire Aesthetics Premier Cosmetic Clinic"
                 className="h-12 sm:h-14 w-auto object-contain bg-white/95 p-1.5 rounded-md shadow-sm"
               />

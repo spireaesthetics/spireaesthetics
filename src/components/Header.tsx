@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { NavView } from '../types';
 import { Calendar, Menu, X } from 'lucide-react';
+import logoImg from '../assets/spireaesthetics-logo.png';
 
 interface HeaderProps {
   currentView: NavView;
@@ -35,7 +36,7 @@ export const Header: React.FC<HeaderProps> = ({ currentView, setCurrentView, onO
           id="header-brand-logo"
         >
           <img
-            src="/spireaesthetics-logo.png"
+            src={logoImg}
             alt="Spire Aesthetics Premier Cosmetic Clinic"
             className="h-12 sm:h-14 w-auto object-contain transition-opacity group-hover:opacity-90"
           />
