@@ -7,29 +7,45 @@ interface LogoProps {
 }
 
 export const Logo: React.FC<LogoProps> = ({ variant = 'light', className = '' }) => {
-  const [imgError, setImgError] = useState(false);
+  const [imgSrc, setImgSrc] = useState<string>(logoImg);
+  const [imgError, setImgError] = useState<boolean>(false);
   const isDark = variant === 'dark';
+
+  const handleImgError = () => {
+    if (imgSrc !== '/spireaesthetics-logo.png') {
+      // Fallback to public folder path if imported asset fails
+      setImgSrc('/spireaesthetics-logo.png');
+    } else {
+      // If public folder path also fails, trigger vector SVG brand logo fallback
+      setImgError(true);
+    }
+  };
 
   return (
     <div className={`inline-flex items-center ${className}`}>
       {!imgError ? (
-        <div
-          className={`inline-flex items-center px-3 py-1.5 rounded-xl border transition-all ${
-            isDark
-              ? 'bg-[#142019] border-white/20 shadow-inner'
-              : 'bg-[#1A2820] border-[#C5A059]/40 shadow-sm hover:border-[#C5A059]'
-          }`}
-        >
+        isDark ? (
+          /* Dark theme container (e.g. Footer): white pill background so dark logo text is 100% visible */
+          <div className="inline-flex items-center bg-white/95 px-3 py-1.5 rounded-xl border border-white/80 shadow-sm transition-all hover:bg-white">
+            <img
+              src={imgSrc}
+              alt="Spire Aesthetics Premier Cosmetic Clinic"
+              onError={handleImgError}
+              className="h-9 sm:h-10 w-auto object-contain"
+            />
+          </div>
+        ) : (
+          /* Light theme container (e.g. Header): rendered directly with crisp contrast */
           <img
-            src={logoImg}
+            src={imgSrc}
             alt="Spire Aesthetics Premier Cosmetic Clinic"
-            onError={() => setImgError(true)}
-            className="h-9 sm:h-10 w-auto object-contain"
+            onError={handleImgError}
+            className="h-10 sm:h-12 w-auto object-contain transition-opacity group-hover:opacity-90"
           />
-        </div>
+        )
       ) : (
+        /* Vector Brand Logo Fallback if image fails to load */
         <div className="flex items-center gap-2.5">
-          {/* Spire Emerald & Gold Icon Emblem */}
           <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#1A2820] to-[#2D4F3C] border border-[#C5A059]/50 shadow-sm shrink-0">
             <svg
               className="w-6 h-6 text-[#E0C078]"
@@ -46,7 +62,6 @@ export const Logo: React.FC<LogoProps> = ({ variant = 'light', className = '' })
             </svg>
           </div>
 
-          {/* Typography */}
           <div className="flex flex-col leading-none">
             <div className="flex items-baseline gap-1.5">
               <span
